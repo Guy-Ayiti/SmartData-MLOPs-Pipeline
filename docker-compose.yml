@@ -1,0 +1,52 @@
+# docker-compose.yml — Levantar API + MLflow en un solo comando
+# Uso en Codespace: docker compose up --build
+
+services:
+
+  # ── Servicio 1: API de predicción ─────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: banco-wiesse-api
+    ports:
+      - '8000:8000'       # Codespace reenvía este puerto automáticamente
+    volumes:
+      - ./artifacts:/app/artifacts   # montar artefactos del pipeline
+    environment:
+      - PIPELINE_VERSION=v1.0.0
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'python', '-c',
+             'import httpx; httpx.get("http://localhost:8000/health").raise_for_status()']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - banco-wiesse-net
+
+  # ── Servicio 2: MLflow UI (runs del pipeline del Tema 4) ──────────────────
+  # MLflow 3.x guarda el tracking en Unidad04/mlflow.db y los artefactos con
+  # rutas absolutas /workspaces/SDC-MLOPS-4/Unidad04/mlruns, por eso se monta
+  # la carpeta Unidad04 en esa misma ruta dentro del contenedor.
+  mlflow:
+    image: python:3.11-slim
+    container_name: banco-wiesse-mlflow
+    command:
+      - bash
+      - -c
+      - >-
+        pip install -q mlflow==3.16.1 &&
+        exec mlflow ui --host 0.0.0.0 --port 5000
+        --backend-store-uri sqlite:////workspaces/SDC-MLOPS-4/Unidad04/mlflow.db
+        --allowed-hosts "localhost:*,127.0.0.1:*,*.app.github.dev"
+    ports:
+      - '5000:5000'       # Codespace reenvía este puerto automáticamente
+    volumes:
+      - ../Unidad04:/workspaces/SDC-MLOPS-4/Unidad04
+    networks:
+      - banco-wiesse-net
+
+networks:
+  banco-wiesse-net:
+    driver: bridge
