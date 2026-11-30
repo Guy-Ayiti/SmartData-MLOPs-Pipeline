@@ -1,0 +1,47 @@
+{
+  "winsorizacion": {
+    "Prct_uso_tc": [
+      0.0,
+      0.9999999
+    ],
+    "Prct_deuda_vs_ingresos": [
+      0.004329004,
+      2449.0
+    ],
+    "Mto_ingreso_mensual": [
+      1300.0,
+      14587.599999999991
+    ]
+  },
+  "pesos_retrasos": {
+    "Nro_prestao_retrasados": 3,
+    "Nro_retraso_60dias": 5,
+    "Nro_retraso_ultm3anios": 2
+  },
+  "estandarizacion": {
+    "Prct_uso_tc": {
+      "media": 0.31919582525598,
+      "desv": 0.3494802116080296
+    },
+    "Prct_deuda_vs_ingresos": {
+      "media": 254.63608533168977,
+      "desv": 662.4334100427699
+    },
+    "Mto_ingreso_mensual": {
+      "media": 6004.093922666666,
+      "desv": 3228.231921660544
+    },
+    "Edad": {
+      "media": 52.295206666666665,
+      "desv": 14.771816623465407
+    },
+    "Nro_prestao_retrasados": {
+      "media": 0.4210333333333333,
+      "desv": 4.192767296057448
+    },
+    "Score_retrasos": {
+      "media": 3.07374,
+      "desv": 41.56928315971302
+    }
+  }
+}
